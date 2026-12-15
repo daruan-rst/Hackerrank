@@ -6,7 +6,6 @@ import java.util.List;
 import java.util.Scanner;
 
 public class Solution {
-    //FIX ME: Evaluate the pairs later
 
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
@@ -15,7 +14,7 @@ public class Solution {
 
         List<String> lines = new ArrayList<>();
         for (int i = 0; i < t; i++) {
-            String line = sc.next();
+            String line = sc.next() + " " + sc.next();
             lines.add(line);
         }
 
