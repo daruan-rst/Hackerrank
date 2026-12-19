@@ -5,6 +5,8 @@ import java.util.Comparator;
 import java.util.List;
 import java.util.Scanner;
 import java.util.stream.Collectors;
+import java.util.PriorityQueue;
+
 /*
  * Create the Student and Priorities classes here.
  */
@@ -45,8 +47,9 @@ class Priorities {
             .thenComparing(Student::getName)
             .thenComparing(Student::getId);
 
-    public List<Student> getStudents(List<String> eventsStudent){
-        List<Student> students = new ArrayList<>();
+    public List<Student> getStudents(List<String> eventsStudent) {
+        PriorityQueue<Student> students =
+                new PriorityQueue<>(studentComparator);
 
         for (String event : eventsStudent) {
             String eventType = event.split(" ")[0];
@@ -58,16 +61,22 @@ class Priorities {
                                 Double.valueOf(event.split(" ")[2]),
                                 Integer.valueOf(event.split(" ")[3]))
                 );
-                students.sort(studentComparator);
+
             } else if (eventType.equals("SERVED")) {
-                students.remove(0);
+                students.poll();
             }
         }
 
-        students.sort(studentComparator);
-        return students;
+        List<Student> remainingStudents = new ArrayList<>();
+
+        while (!students.isEmpty()) {
+            remainingStudents.add(students.poll());
+        }
+
+        return remainingStudents;
     }
 }
+
 
 public class Solution {
     private final static Scanner scan = new Scanner(System.in);
