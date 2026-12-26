@@ -7,7 +7,7 @@ public class Solution {
     public static void main(String[] args) {
         /* Enter your code here. Read input from STDIN. Print output to STDOUT. Your class should be named Solution. */
         Scanner in = new Scanner(System.in);
-        Deque deque = new ArrayDeque<Integer>();
+        Deque<Integer> deque = new ArrayDeque<Integer>();
         int n = in.nextInt();
         int m = in.nextInt();
 
@@ -18,11 +18,8 @@ public class Solution {
 
         int distinct = 0;
         for (int i = 0; i < n-m + 1; i++) {
-            List crrArray = deque.stream()
-                    .toList()
-                    .stream()
-                    .distinct()
-                    .toList();
+            Set<Integer> crrArray = deque.stream()
+                    .collect(Collectors.toSet());
 
             distinct = Math.max(distinct, crrArray.size());
         }
