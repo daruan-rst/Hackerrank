@@ -1,4 +1,3 @@
--- FIXME LATER
 /*
     Enter your query here and follow these instructions:
     1. Please append a semicolon ";" at the end of the query and enter your query in a single line to avoid error.
@@ -18,4 +17,7 @@ JOIN Hackers h
     ON h.hacker_id = s.hacker_id
 JOIN cte_difficulty_challenge cdc
     ON cdc.challenge_id = s.challenge_id
-WHERE s.score = cte_difficulty_challenge.score;
+WHERE s.score = cte_difficulty_challenge.score
+GROUP BY h.hacker_id, h.name
+HAVING COUNT(s.challenge_id) > 1
+ORDER BY COUNT(s.challenge_id) DESC, h.hacker_id ASC;
